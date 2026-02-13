@@ -1,25 +1,50 @@
 using Microsoft.AspNetCore.Mvc;
 using Mission06_Nichols.Models;
-using System.Diagnostics;
 
 namespace Mission06_Nichols.Controllers
 {
     public class HomeController : Controller
     {
+        private MovieContext _context;
+
+        public HomeController(MovieContext context)
+        {
+            _context = context;
+        }
+
+        // Home page
         public IActionResult Index()
         {
             return View();
         }
 
-        public IActionResult Privacy()
+        // Get to Know Joel page
+        public IActionResult GetToKnowJoel()
         {
             return View();
         }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
+        // Movie form - GET (show the blank form)
+        [HttpGet]
+        public IActionResult AddMovie()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            return View();
+        }
+
+        // Movie form - POST (receive the submitted form, save to DB)
+        [HttpPost]
+        public IActionResult AddMovie(Movie response)
+        {
+            if (ModelState.IsValid)
+            {
+                _context.Movies.Add(response);
+                _context.SaveChanges();
+                return View("Confirmation", response);
+            }
+            else
+            {
+                return View(response);
+            }
         }
     }
 }
