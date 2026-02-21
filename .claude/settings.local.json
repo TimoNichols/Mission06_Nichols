@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py -3 -m pip show:*)",
+      "Bash(py -3 --version:*)",
+      "Bash(py -3 -m pip install:*)",
+      "Bash(py -3:*)",
+      "Bash(sqlite3:*)",
+      "Bash(python3:*)",
+      "Bash(powershell -Command \":*)",
+      "Bash(powershell -Command \"& { $b = [IO.File]::ReadAllBytes\\(''C:/Users/Tim Nichols/Downloads/JoelHiltonMovieCollection.sqlite''\\); [Text.Encoding]::UTF8.GetString\\($b[0..200]\\) }\")"
+    ]
+  }
+}

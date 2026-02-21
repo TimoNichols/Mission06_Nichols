@@ -46,5 +46,49 @@ namespace Mission06_Nichols.Controllers
                 return View(response);
             }
         }
+
+        public IActionResult MovieCollection()
+        {
+            var movies = _context.Movies.ToList();
+
+            return View(movies);
+        }
+
+        [HttpGet]
+        public IActionResult Edit(int id)
+        {
+            var movieToEdit = _context.Movies
+                .Single(x => x.MovieId == id);
+
+            return View("AddMovie", movieToEdit);
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Movie updatedInfo)
+        {
+            _context.Movies.Update(updatedInfo);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieCollection");
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var movieToDelete = _context.Movies
+                .Single(x => x.MovieId == id);
+
+            return View(movieToDelete);
+        }
+
+        [HttpPost]
+
+        public IActionResult Delete(Movie movie)
+        {
+            _context.Movies.Remove(movie);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieCollection");
+        }
     }
 }
